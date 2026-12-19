@@ -1,6 +1,6 @@
 ---
 title: "A small Flink demo: counting page hits in near real time"
-tags: [flink, systemdesign]
+tags: [flink, architecture]
 ---
 
 This is a small demo showing how to use Apache Flink for near real-time streaming. It counts page hits as they arrive in Kafka and publishes an updated count for each page within moments.
