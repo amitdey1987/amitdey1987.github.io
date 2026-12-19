@@ -1,0 +1,29 @@
+# Site settings — change these to whatever you like.
+title: Amit Dey
+description: Notes, ideas and things I'm learning.
+author: Amit Dey
+url: "https://amitdey1987.github.io"
+baseurl: ""
+
+# Post URLs look like /2026/12/19/my-post-title/
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# Every post uses the "post" layout automatically.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

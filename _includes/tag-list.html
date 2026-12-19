@@ -1,0 +1,7 @@
+{% if include.tags and include.tags.size > 0 %}
+<ul class="tags">
+  {% for tag in include.tags %}
+  <li><a class="tag" href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}" data-tag="{{ tag | escape }}">#{{ tag | escape }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
