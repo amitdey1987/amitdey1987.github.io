@@ -1,0 +1,30 @@
+---
+layout: default
+title: Tags
+---
+{% assign all_tags = site.tags | sort %}
+<h1>Tags</h1>
+
+{% if all_tags.size == 0 %}
+<p class="empty">No tags yet.</p>
+{% else %}
+<ul class="tags tag-cloud">
+  {% for tag in all_tags %}
+  <li><a class="tag" href="{{ '/' | relative_url }}?tag={{ tag[0] | url_encode }}">#{{ tag[0] | escape }} <span class="count">{{ tag[1].size }}</span></a></li>
+  {% endfor %}
+</ul>
+
+{% for tag in all_tags %}
+<section class="tag-section">
+  <h2 id="{{ tag[0] | slugify }}"><a href="{{ '/' | relative_url }}?tag={{ tag[0] | url_encode }}">#{{ tag[0] | escape }}</a></h2>
+  <ul class="compact-list">
+    {% for post in tag[1] %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endif %}
