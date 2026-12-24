@@ -118,4 +118,14 @@ docker compose down
 ## Variations
 
 - To count all hits together instead of per page, send messages like `{"page":"all"}`.
-- If you'd rather get a count every 10 seconds instead of a running total, switch the query to a tumbling window.
+- If you'd rather get a count every 10 seconds instead of a running total, use a tumbling window. The steps are below.
+
+### Counting hits per 10-second window (tumbling window)
+
+A tumbling window splits time into fixed 10-second slots and sends one count per page when each slot ends. You can run it as a second SQL job next to the first one, reading the same `hits` topic. Three changes to `job.sql` are needed:
+
+- In the `hits` table, add a time column with `proc_time AS PROCTIME()`, and set `'scan.startup.mode' = 'latest-offset'` so that old hits don't all land in the first window.
+- Change the query to `SELECT page, window_start, window_end, COUNT(*) FROM TABLE(TUMBLE(TABLE hits, DESCRIPTOR(proc_time), INTERVAL '10' SECOND)) GROUP BY page, window_start, window_end`.
+- Write to a plain `kafka` sink with `window_start` and `window_end` columns, for example on a `hitcount-10s` topic. A finished window's count never changes, so `upsert-kafka` isn't needed.
+
+Mount the new SQL file in `docker-compose.yml`, create the topic, and submit the job with `docker compose run --rm sql-client bin/sql-client.sh -f /opt/<your-file>.sql`. Results show up only when a window ends, and a window with no hits sends nothing.
